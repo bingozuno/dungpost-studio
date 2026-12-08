@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DungPost Studio — Desktop Video Organizer &amp; Publisher</title>
+  <meta name="description" content="DungPost Studio helps creators organize, preview, and schedule video posts to their TikTok accounts from one place." />
+  <link rel="icon" type="image/png" href="./dungpost_studio_icon.png" />
+  <style>
+    :root {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-2: #17233d;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f59e0b;
+      --accent-2: #38bdf8;
+      --border: rgba(148, 163, 184, 0.16);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Arial, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 52%);
+      color: var(--text);
+      line-height: 1.65;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+    a { color: var(--accent-2); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .container { max-width: 980px; margin: 0 auto; padding: 0 24px; width: 100%; }
+    header {
+      border-bottom: 1px solid var(--border);
+      background: rgba(11, 17, 32, 0.8);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 16px 0;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1.1rem;
+      color: var(--text);
+    }
+    .brand img {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .nav-links { display: flex; gap: 20px; font-size: 0.95rem; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    main { flex: 1; padding: 64px 0; }
+    .hero {
+      display: grid;
+      grid-template-columns: 1.3fr 0.7fr;
+      gap: 36px;
+      align-items: center;
+      margin-bottom: 56px;
+    }
+    @media (max-width: 760px) {
+      .hero { grid-template-columns: 1fr; text-align: center; }
+      .hero-icon { order: -1; }
+    }
+    .badge {
+      display: inline-block;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(245, 158, 11, 0.14);
+      color: #fbbf24;
+      border: 1px solid rgba(245, 158, 11, 0.32);
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    h1 {
+      font-size: clamp(2rem, 4vw, 2.8rem);
+      line-height: 1.18;
+      margin-bottom: 16px;
+      letter-spacing: -0.02em;
+    }
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+      margin-bottom: 24px;
+    }
+    .cta-row { display: flex; gap: 14px; flex-wrap: wrap; }
+    @media (max-width: 760px) { .cta-row { justify-content: center; } }
+    .btn {
+      display: inline-block;
+      padding: 11px 20px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 0.95rem;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+    }
+    .btn-primary {
+      background: linear-gradient(135deg, #f59e0b, #d97706);
+      color: #0b1120;
+      border: none;
+    }
+    .btn:hover { opacity: 0.92; text-decoration: none; }
+    .hero-icon {
+      display: flex;
+      justify-content: center;
+    }
+    .hero-icon img {
+      width: 220px;
+      max-width: 100%;
+      border-radius: 28px;
+      box-shadow: 0 24px 50px rgba(0, 0, 0, 0.45);
+      border: 1px solid var(--border);
+    }
+    .section-title {
+      font-size: 1.45rem;
+      margin-bottom: 20px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+    }
+    .card h3 {
+      font-size: 1.08rem;
+      margin-bottom: 8px;
+      color: #fbbf24;
+    }
+    .card p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .notice {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent-2);
+      border-radius: 12px;
+      padding: 20px 24px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    .notice strong { color: var(--text); }
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links { display: flex; gap: 20px; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container nav">
+      <a href="./index.html" class="brand">
+        <img src="./dungpost_studio_icon.png" alt="DungPost Studio Icon" />
+        <span>DungPost Studio</span>
+      </a>
+      <nav class="nav-links">
+        <a href="./index.html">Home</a>
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <span class="badge">Desktop Creator Tool</span>
+        <h1>Organize, Preview &amp; Schedule Video Posts in One Place</h1>
+        <p class="lead">
+          DungPost Studio helps creators organize local video drafts, preview cover frames and captions,
+          and publish or schedule posts securely to their authorized TikTok accounts using official APIs.
+        </p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="#features">Explore Features</a>
+          <a class="btn" href="./privacy.html">Privacy &amp; Security</a>
+        </div>
+      </div>
+      <div class="hero-icon">
+        <img src="./dungpost_studio_icon.png" alt="DungPost Studio App Logo" />
+      </div>
+    </section>
+
+    <section id="features">
+      <h2 class="section-title">Key Capabilities</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Multi-Account Workflow</h3>
+          <p>
+            Connect and authorize multiple creator accounts via official TikTok OAuth (Login Kit)
+            with clear per-account publishing queues and staggered schedules.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Preview &amp; Cover Frame Control</h3>
+          <p>
+            Review video files, edit titles and hashtags, set privacy levels, and pick the exact
+            thumbnail timestamp before submitting content.
+          </p>
+        </article>
+        <article class="card">
+          <h3>Official API Integration</h3>
+          <p>
+            Uses the official TikTok Content Posting API for direct publishing or uploading drafts
+            to your creator inbox without storing passwords.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <section class="notice">
+      <strong>User Control &amp; Compliance:</strong> DungPost Studio only uploads or publishes videos
+      explicitly selected and scheduled by the account owner. Creators retain full control over their
+      authorized connections and can revoke access at any time in TikTok account settings.
+    </section>
+  </main>
+
+  <footer>
+    <div class="container footer-inner">
+      <div>&copy; 2026 DungPost Studio (Nguyen Tien Dung). All rights reserved.</div>
+      <div class="footer-links">
+        <a href="./terms.html">Terms of Service</a>
+        <a href="./privacy.html">Privacy Policy</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
